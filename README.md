@@ -22,7 +22,7 @@ This repository documents the **two iEscrow MCP servers**:
 
 | Tool | What it returns |
 |---|---|
-| `search_products_and_services` | Listings from the public catalog of products and services sold for crypto, with price in USD, shipping times and the seller's real track record |
+| `search_products_and_services` | Listings from the public catalog of products and services sold for crypto, with price and shipping cost in USD, delivery times and the seller's real track record |
 | `get_product_or_service` | One listing in full, plus how much crypto a buyer would lock to buy it right now, iEscrow's fee included |
 | `get_seller_profile` | Completed trades, cancellations at fault, dispute rate, star rating and whether the seller's identity is verified |
 | `get_quote` | Live P2P offers to buy or sell a crypto with fiat money, with the all-in amounts |

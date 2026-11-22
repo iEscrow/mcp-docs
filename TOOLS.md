@@ -218,18 +218,20 @@ A public catalog of physical products and services sold for crypto. Every result
 | `kind` | `product` \| `service` | no | |
 | `category` | string | no | one of the categories returned in `categories` |
 | `condition` | `new` \| `like_new` \| `open_box` \| `refurbished` \| `used` | no | products only, best to worst |
-| `min_price_usd`, `max_price_usd` | number | no | prices are in US dollars |
+| `min_price_usd`, `max_price_usd` | number | no | US dollars; applied to the total per unit (price plus shipping) |
 | `ships_to` | ISO-2 | no | the buyer's country; worldwide listings always match |
 | `min_rating` | 1–5 | no | sellers with no ratings yet are excluded |
 | `min_completed_trades` | integer | no | |
 | `identity_verified_only` | boolean | no | recommended above a few hundred dollars |
-| `sort` | `newest` \| `price_asc` \| `price_desc` \| `reputation` | no | |
+| `sort` | `newest` \| `price_asc` \| `price_desc` \| `reputation` | no | `price_asc` and `price_desc` order by the total per unit (price plus shipping) |
 | `limit` | 1–50 | no | |
 | `offset` | integer | no | skip this many results, to page past `limit` |
 
 The result carries `total`, `showing` (`limit`, `offset`, `returned`), `has_more` and `next_offset`: **fifty results do not mean fifty is all there is.** It also carries `counts_by_filter`, how many listings sit behind each other value of the same filter, so an empty search can answer with where there *is* stock instead of with nothing.
 
 Every listing carries `status` and `buyable`, so a paused or sold-out one is never offered as if it could be bought.
+
+Every listing carries three amounts, all per unit and in US dollars: `price_usd` (the item), `shipping_usd` (what the seller charges to ship it; `0` when shipping is included in the price) and `total_usd` (the two added). Compare sellers by `total_usd`, and show the buyer both parts.
 
 ### `list_my_products_and_services` — The user's own catalog listings · commits: no · scope `ads:write`
 What the connected user has published in the catalog, with stock, how many sold and the status of each one. Read-only: publishing or editing a catalog listing is not available through the agent — the person does that on the website.
@@ -240,7 +242,7 @@ What the connected user has published in the catalog, with stock, how many sold 
 | `limit` | 1–50 | no | |
 
 ### `get_product_or_service` — One listing, with a quote for the connected user · commits: no
-Full detail plus exactly how much crypto would be locked (USD converted at the current rate, plus iEscrow's fee) and how many days the seller has to deliver before the escrow releases on its own.
+Full detail plus exactly how much crypto would be locked (USD converted at the current rate, plus iEscrow's fee) and how many days the seller has to deliver before the escrow releases on its own. The quote breaks the amount down for the requested quantity: `items_usd`, `shipping_usd` and `total_usd`.
 
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
