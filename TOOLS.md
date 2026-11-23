@@ -25,6 +25,21 @@ No parameters.
 
 ## Quotes and trades
 
+### Marketplace or a specific person?
+
+There are two ways to trade crypto on iEscrow: on the open marketplace, against offers from other users (`get_quote`, `get_swap_quote`, `open_trade`), or privately with one person the user already arranged the trade with (`open_private_swap`, see below). An agent that hears "I want to swap BTC for USDT" cannot tell which one the user means, and should not assume the marketplace just because a quote tool is available. When the user has not said, the agent asks first, in the user's own language:
+
+> "Have you already arranged this trade with a specific person, or should I look for offers from other users on the iEscrow marketplace?"
+
+| The user says | The agent does |
+|---|---|
+| "I want to swap BTC for USDT" | asks the question |
+| "I have someone who sells me USDT", or names a person | private trade: `open_private_swap` with that person's reference number |
+| "Find me BTC/USDT offers", or asks for the market or the best price | marketplace: quotes directly, without asking |
+| "How much would I get for my BTC?" | quotes; opens nothing |
+
+The rule travels in three places, so it does not depend on the client reading any one of them: in the server instructions, at the start of the description of `get_quote`, `get_swap_quote` and `open_trade`, and in every quote result, as `market_or_specific_person` (`these_are`, `if_the_user_has_not_said`, `with_a_specific_person`). The public server cannot open trades: there `with_a_specific_person` says that a private trade is opened from the user's iEscrow account.
+
 ### `get_quote` — Get executable offers · commits: no
 Best executable offers on the P2P marketplace for buying or selling crypto with fiat, for the given crypto amount: price with the maker's margin, what you pay or receive all-in (platform fee included), whether it is instant, accepted payment methods and which of the user's saved accounts are compatible (`compatible_account_ids`). Also returns `routes` (comparable routes through external providers, without escrow protection) and a `recommendation` by all-in cost; a route marked `simulated` is not executable.
 
