@@ -49,10 +49,10 @@ The agent can quote, open trades, read balances and states, and prepare marketpl
 What the agent can never do, by design:
 
 - withdraw funds from the account,
-- add or change payment accounts,
+- add or change payment accounts, or change or delete a saved wallet,
 - upload a payment receipt (only the human can, through a dedicated link),
 - lock crypto into escrow or confirm that a payment arrived without the human's approval,
-- deliver crypto to an external wallet (everything lands in the user's iEscrow balance).
+- deliver crypto to an address that is not saved in the user's account. By default everything lands in the user's iEscrow balance; a trade can deliver to an external wallet only if that wallet is already saved in the account, and a new address enters the account only when the owner approves it with their two-factor code, after checking the full address on iEscrow.
 
 The API enforces this with an allow-list of routes for agent tokens; the MCP server only wraps those routes.
 
