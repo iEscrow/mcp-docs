@@ -58,13 +58,13 @@ The API enforces this with an allow-list of routes for agent tokens; the MCP ser
 
 ## Requirements
 
-An iEscrow account with:
+An iEscrow account. That is enough to connect, search and get quotes.
 
-1. a verified email,
-2. approved identity verification (KYC),
-3. two-factor authentication (TOTP) enabled.
+Two-factor authentication (TOTP) is asked when the user approves something that moves money. If they have not set it up yet, the approval page sets it up in that same step: a code sent to their email, then the QR for their authenticator app.
 
-The connection screen (`/connect`) checks the three before issuing a token. Trades can be executed by an agent only in the countries where iEscrow is enabled for agents; `get_readiness` tells you which.
+Identity verification (KYC) is asked only by the actions that need it: payment methods the payer can reverse, publishing in the catalog and signing for a company.
+
+Trades can be executed by an agent only in the countries where iEscrow is enabled for agents; `get_readiness` tells you which.
 
 ## Connecting
 

@@ -9,7 +9,7 @@ Identifiers for a trade (`trade_id`) accept either the numeric id or the public 
 ## Account
 
 ### `get_readiness` — Account readiness · commits: no
-Who the connected user is and whether the account can trade: email verified, identity verified, 2FA, and in which countries the agent may execute trades (not just read). Call this first.
+Who the connected user is and whether the account can trade, and in which countries the agent may execute trades (not just read). `second_factor` says whether 2FA is on: it is asked when the user approves something that moves money, and the approval page sets it up if it is missing. `identity` says whether their identity is verified and which actions need it (`needed_for`). Call this first.
 
 No parameters.
 
